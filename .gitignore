@@ -1,0 +1,42 @@
+# .gitignore — THz Channel Estimation
+
+# ── Large Binary Data ───────────────────────────────────────────────────────────
+data/processed/
+data/raw/
+*.pt                # PyTorch tensors (dataset files)
+
+# ── Trained Model Weights ───────────────────────────────────────────────────────
+saved_models/*.pth  # Exclude weights (too large for git)
+# To share weights, upload to Hugging Face / Google Drive and link in README.
+
+# ── Generated Results (keep the directory, ignore contents) ────────────────────
+results/*.png
+results/*.txt
+results/*.csv
+
+# ── Python ──────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# ── Jupyter ─────────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Virtual Environments ─────────────────────────────────────────────────────────
+venv/
+env/
+.env
+.venv/
+
+# ── IDEs ────────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

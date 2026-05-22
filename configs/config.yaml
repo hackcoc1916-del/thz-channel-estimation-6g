@@ -1,0 +1,48 @@
+# configs/config.yaml
+# Central configuration for KKNet — all scripts read from this file.
+# Edit here to change hyperparameters without touching source code.
+
+# ─── Training ──────────────────────────────────────────────────────────────────
+training:
+  epochs: 100
+  learning_rate: 0.0001        # Lowered from 0.001 for stable convergence
+  batch_size: 64
+  weight_decay: 1.0e-5         # L2 regularisation
+  grad_clip_norm: 1.0          # Max gradient norm (prevents exploding gradients)
+  lr_scheduler:
+    patience: 8                # Reduce LR after N stagnant epochs
+    factor: 0.5                # Multiply LR by this on plateau
+
+# ─── Dataset ───────────────────────────────────────────────────────────────────
+dataset:
+  total_samples: 16000
+  generation_batch_size: 1000
+  val_split: 0.1
+  test_split: 0.1
+  random_seed: 42
+  num_workers: 0               # 0 = safe on Windows; increase on Linux/Mac
+
+# ─── Model ─────────────────────────────────────────────────────────────────────
+model:
+  input_length: 1000           # Time steps in I(t) waveform
+  output_size: 800             # 400 Real + 400 Imaginary subcarrier outputs
+  dropout_1: 0.3
+  dropout_2: 0.2
+
+# ─── Physical Simulation ───────────────────────────────────────────────────────
+simulation:
+  f_min_ghz: 500               # Minimum frequency (GHz)
+  f_max_ghz: 1000              # Maximum frequency (GHz) = 1 THz
+  num_subcarriers: 400
+  num_nlos_paths: 10
+  distance_m: 15.0
+  time_steps: 1000
+  snr_db_range: [0, 30]        # SNR range for noise injection (future work)
+
+# ─── Paths ─────────────────────────────────────────────────────────────────────
+paths:
+  data_dir: "data/processed"
+  dataset_file: "thz_dataset.pt"
+  model_dir: "saved_models"
+  model_file: "best_model.pth"
+  results_dir: "results"

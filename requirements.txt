@@ -1,0 +1,25 @@
+# requirements.txt — THz Channel Estimation (KKNet)
+# Install with: pip install -r requirements.txt
+
+# Deep Learning
+torch>=2.1.0
+torchvision>=0.16.0     # optional, included for compatibility
+
+# Numerical & Scientific
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Data & Configuration
+pandas>=2.0.0
+pyyaml>=6.0.1           # Required to read configs/config.yaml
+
+# Visualisation
+matplotlib>=3.7.0
+streamlit>=1.30.0       # Interactive UI
+plotly>=5.18.0          # Interactive plots
+
+# Utilities
+tqdm>=4.65.0
+
+# Notebooks
+jupyterlab>=4.0.0
